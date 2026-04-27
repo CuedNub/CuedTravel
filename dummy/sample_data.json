@@ -1,0 +1,268 @@
+{
+  "_exportDate": "2025-07-01T08:00:00.000Z",
+  "_appVersion": "1.0.0",
+  "_description": "Data dummy untuk demo Fajar Bromo Travel",
+
+  "SETTINGS": {
+    "appName": "Fajar Bromo Travel",
+    "contact": "+6281234567890",
+    "address": "Malang, Jawa Timur, Indonesia",
+    "theme": "light"
+  },
+
+  "PACKAGES": [
+    {
+      "id": "pkg_demo1",
+      "name": "3D2N Bromo Ijen Tumpak Sewu",
+      "duration": "3 hari 2 malam",
+      "destinations": "Bromo, Ijen, Tumpak Sewu",
+      "description": "Paket lengkap wisata Jawa Timur — Sunrise Bromo, Blue Fire Ijen, dan Air Terjun Tumpak Sewu",
+      "basePrice": 800000,
+      "active": true,
+      "itinerary": [
+        "08:00 Penjemputan di meeting point\n10:00 Perjalanan ke Bromo\n13:00 Makan siang\n15:00 Check-in hotel\n19:00 Makan malam",
+        "03:00 Bromo Sunrise\n07:00 Sarapan di hotel\n09:00 Perjalanan ke Ijen\n13:00 Makan siang\n15:00 Check-in hotel Ijen\n23:00 Perjalanan ke Kawah Ijen",
+        "01:00 Blue Fire Ijen\n05:00 Sunrise Ijen\n08:00 Sarapan\n10:00 Perjalanan ke Tumpak Sewu\n13:00 Makan siang\n14:00 Tumpak Sewu Waterfall\n17:00 Drop-off Malang"
+      ],
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "pkg_demo2",
+      "name": "1D Bromo Sunrise",
+      "duration": "1 hari",
+      "destinations": "Bromo",
+      "description": "Paket singkat Sunrise Bromo — berangkat malam, pulang siang",
+      "basePrice": 350000,
+      "active": true,
+      "itinerary": [
+        "01:00 Penjemputan\n03:00 Tiba di area Bromo\n04:30 Sunrise Point\n06:00 Kawah Bromo\n08:00 Sarapan\n10:00 Perjalanan pulang\n12:00 Drop-off"
+      ],
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "pkg_demo3",
+      "name": "2D1N Bromo Ijen",
+      "duration": "2 hari 1 malam",
+      "destinations": "Bromo, Ijen",
+      "description": "Paket 2 hari — Sunrise Bromo dan Blue Fire Ijen",
+      "basePrice": 650000,
+      "active": true,
+      "itinerary": [
+        "08:00 Penjemputan\n11:00 Tiba di Bromo\n13:00 Makan siang\n15:00 Check-in hotel\n19:00 Makan malam",
+        "03:00 Bromo Sunrise\n07:00 Sarapan\n09:00 Ke Ijen\n13:00 Makan siang\n23:00 Blue Fire Ijen\n05:00 Sunrise Ijen\n08:00 Drop-off Banyuwangi"
+      ],
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "HOTELS": [
+    {
+      "id": "htl_demo1",
+      "name": "Villa Bromo Indah",
+      "area": "Bromo",
+      "contact": "081111222333",
+      "wa": "+6281111222333",
+      "roomTypes": "Standard, Family, Suite",
+      "pricePerNight": 650000,
+      "note": "View bagus, dekat jeep point",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "htl_demo2",
+      "name": "Guest House Ijen",
+      "area": "Ijen",
+      "contact": "081222333444",
+      "wa": "+6281222333444",
+      "roomTypes": "Standard, Twin",
+      "pricePerNight": 300000,
+      "note": "Dekat basecamp Ijen",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "htl_demo3",
+      "name": "Lava View Lodge",
+      "area": "Bromo",
+      "contact": "081333444555",
+      "wa": "+6281333444555",
+      "roomTypes": "Deluxe, Family",
+      "pricePerNight": 850000,
+      "note": "Hotel premium, view kawah langsung",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "VEHICLES": [
+    {
+      "id": "veh_demo1",
+      "type": "Hiace",
+      "name": "Hiace",
+      "plate": "N 1234 AB",
+      "capacity": 12,
+      "defaultCost": 2000000,
+      "note": "Cocok untuk group 6-12 orang",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "veh_demo2",
+      "type": "Avanza",
+      "name": "Avanza",
+      "plate": "N 5678 CD",
+      "capacity": 6,
+      "defaultCost": 800000,
+      "note": "Untuk group kecil 2-5 orang",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "DRIVERS": [
+    {
+      "id": "drv_demo1",
+      "name": "Pak Eko",
+      "phone": "+6281444555666",
+      "vehicle": "Hiace N 1234 AB",
+      "note": "Driver senior, pengalaman 10 tahun",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "drv_demo2",
+      "name": "Mas Agus",
+      "phone": "+6281555666777",
+      "vehicle": "Avanza N 5678 CD",
+      "note": "Driver muda, ramah",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "RESTAURANTS": [
+    {
+      "id": "rst_demo1",
+      "name": "Warung Bu Sari",
+      "area": "Bromo",
+      "contact": "+6281666777888",
+      "avgPrice": 35000,
+      "note": "Nasi pecel enak, porsi besar",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "rst_demo2",
+      "name": "Warung Ijen Lestari",
+      "area": "Ijen",
+      "contact": "+6281777888999",
+      "avgPrice": 30000,
+      "note": "Dekat basecamp, buka 24 jam",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "rst_demo3",
+      "name": "RM Tumpak Sewu",
+      "area": "Tumpak Sewu",
+      "contact": "+6281888999000",
+      "avgPrice": 40000,
+      "note": "Satu-satunya warung dekat air terjun",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "LOCATIONS": [
+    {
+      "id": "loc_demo1",
+      "name": "Bandara Juanda T2",
+      "city": "Surabaya",
+      "detail": "Terminal 2 Internasional, pintu kedatangan",
+      "note": "Titik jemput utama tamu dari luar kota",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "loc_demo2",
+      "name": "Stasiun Malang",
+      "city": "Malang",
+      "detail": "Stasiun Kota Baru Malang, pintu utara",
+      "note": "",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "loc_demo3",
+      "name": "Hotel Tamu (Surabaya)",
+      "city": "Surabaya",
+      "detail": "Jemput langsung di hotel tamu",
+      "note": "Minta alamat lengkap hotel",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "RATES": [
+    {
+      "id": "rate_demo1",
+      "currency": "MYR",
+      "rateToIDR": 3520,
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "rate_demo2",
+      "currency": "SGD",
+      "rateToIDR": 12100,
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "rate_demo3",
+      "currency": "THB",
+      "rateToIDR": 465,
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "PAYMENT_METHODS": [
+    {
+      "id": "pm_demo1",
+      "name": "Transfer BCA",
+      "accountNumber": "1234567890",
+      "accountName": "Fajar Bromo Travel",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "pm_demo2",
+      "name": "Transfer BRI",
+      "accountNumber": "0987654321",
+      "accountName": "Fajar Bromo Travel",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "pm_demo3",
+      "name": "Cash",
+      "accountNumber": "-",
+      "accountName": "-",
+      "createdAt": "2025-06-01T08:00:00.000Z",
+      "updatedAt": "2025-06-01T08:00:00.000Z"
+    }
+  ],
+
+  "BOOKINGS": [],
+  "HOTEL_TASKS": [],
+  "VEHICLE_TASKS": [],
+  "MEAL_TASKS": [],
+  "PAYMENTS": [],
+  "INVOICES": [],
+  "RECEIPTS": [],
+  "ITINERARIES": []
+}

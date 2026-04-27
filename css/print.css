@@ -1,0 +1,454 @@
+/* ═══════════════════════════════════════
+   FILE  : css/print.css
+   VERSI : 1.0.0
+   FUNGSI: Style cetak invoice, kwitansi, itinerary
+   ═══════════════════════════════════════ */
+
+/* ─────────────────────────────────────
+   PRINT MEDIA QUERY
+   ───────────────────────────────────── */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+    color: #212121;
+    font-size: 12px;
+  }
+
+  #app-header,
+  #bottom-nav,
+  #sidebar,
+  #sidebar-overlay,
+  .fab,
+  .toast,
+  .update-banner,
+  .backup-banner,
+  .modal-header button,
+  .modal-footer,
+  .search-bar,
+  .filter-bar {
+    display: none !important;
+  }
+
+  .modal {
+    position: static;
+    background: none;
+  }
+
+  .modal-content {
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+  .modal-body {
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* ─────────────────────────────────────
+   DOCUMENT EXPORT — SHARED STYLES
+   Digunakan oleh html2canvas
+   ───────────────────────────────────── */
+.doc-export {
+  background: #FFFFFF;
+  color: #212121;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 28px 24px;
+  width: 380px;
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────
+   INVOICE EXPORT
+   ───────────────────────────────────── */
+.invoice-export .doc-header {
+  text-align: center;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 3px solid #00897B;
+}
+
+.invoice-export .doc-header h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #00897B;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.invoice-export .doc-header .doc-subtitle {
+  font-size: 11px;
+  color: #757575;
+}
+
+.invoice-export .doc-header .doc-number {
+  font-size: 14px;
+  font-weight: 700;
+  color: #424242;
+  margin-top: 8px;
+}
+
+.invoice-export .doc-header .doc-date {
+  font-size: 11px;
+  color: #9E9E9E;
+}
+
+.invoice-export .doc-section {
+  margin-bottom: 14px;
+}
+
+.invoice-export .doc-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #00897B;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.invoice-export .doc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12px;
+}
+
+.invoice-export .doc-row-label {
+  color: #616161;
+}
+
+.invoice-export .doc-row-value {
+  font-weight: 600;
+  color: #212121;
+  text-align: right;
+}
+
+.invoice-export .doc-divider {
+  border: none;
+  border-top: 1px dashed #BDBDBD;
+  margin: 8px 0;
+}
+
+.invoice-export .doc-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 800;
+  border-top: 2px solid #212121;
+  border-bottom: 2px solid #212121;
+  margin: 8px 0;
+}
+
+.invoice-export .doc-payment-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 12px;
+  color: #616161;
+}
+
+.invoice-export .doc-payment-row .paid {
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+.invoice-export .doc-balance {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.invoice-export .doc-balance.paid {
+  background: #E8F5E9;
+  color: #2E7D32;
+}
+
+.invoice-export .doc-balance.unpaid {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.invoice-export .doc-footer {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid #E0E0E0;
+}
+
+.invoice-export .doc-footer p {
+  font-size: 10px;
+  color: #9E9E9E;
+  margin-bottom: 2px;
+}
+
+.invoice-export .doc-footer .doc-brand {
+  font-size: 12px;
+  font-weight: 700;
+  color: #00897B;
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────
+   RECEIPT / KWITANSI EXPORT
+   ───────────────────────────────────── */
+.receipt-export .doc-header {
+  text-align: center;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #00897B;
+}
+
+.receipt-export .doc-header h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #00897B;
+  margin-bottom: 2px;
+}
+
+.receipt-export .doc-header .doc-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #424242;
+}
+
+.receipt-export .doc-header .doc-date {
+  font-size: 11px;
+  color: #9E9E9E;
+  margin-top: 4px;
+}
+
+.receipt-export .doc-body {
+  margin-bottom: 16px;
+}
+
+.receipt-export .doc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 12px;
+  border-bottom: 1px dotted #E0E0E0;
+}
+
+.receipt-export .doc-row:last-child {
+  border-bottom: none;
+}
+
+.receipt-export .doc-amount {
+  text-align: center;
+  margin: 16px 0;
+  padding: 14px;
+  background: #E8F5E9;
+  border-radius: 8px;
+}
+
+.receipt-export .doc-amount .label {
+  font-size: 11px;
+  color: #616161;
+  margin-bottom: 4px;
+}
+
+.receipt-export .doc-amount .value {
+  font-size: 22px;
+  font-weight: 800;
+  color: #2E7D32;
+}
+
+.receipt-export .doc-amount .converted {
+  font-size: 11px;
+  color: #757575;
+  margin-top: 2px;
+}
+
+.receipt-export .doc-sign {
+  text-align: right;
+  margin-top: 24px;
+  padding-top: 8px;
+}
+
+.receipt-export .doc-sign .sign-label {
+  font-size: 11px;
+  color: #9E9E9E;
+}
+
+.receipt-export .doc-sign .sign-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #212121;
+  margin-top: 32px;
+}
+
+.receipt-export .doc-footer {
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #E0E0E0;
+  font-size: 10px;
+  color: #9E9E9E;
+}
+
+/* ─────────────────────────────────────
+   ITINERARY EXPORT
+   ───────────────────────────────────── */
+.itinerary-export .doc-header {
+  text-align: center;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 3px solid #00897B;
+}
+
+.itinerary-export .doc-header h1 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #00897B;
+  margin-bottom: 2px;
+}
+
+.itinerary-export .doc-header .doc-subtitle {
+  font-size: 11px;
+  color: #757575;
+}
+
+.itinerary-export .doc-guest {
+  background: #E0F2F1;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.itinerary-export .doc-guest p {
+  font-size: 12px;
+  color: #424242;
+  padding: 2px 0;
+}
+
+.itinerary-export .doc-guest strong {
+  color: #00695C;
+}
+
+.itinerary-export .itin-day-export {
+  margin-bottom: 14px;
+}
+
+.itinerary-export .itin-day-title {
+  background: #00897B;
+  color: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.itinerary-export .itin-day-body {
+  border: 1px solid #E0E0E0;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  padding: 4px 0;
+}
+
+.itinerary-export .itin-row {
+  display: flex;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px dotted #EEEEEE;
+  font-size: 12px;
+}
+
+.itinerary-export .itin-row:last-child {
+  border-bottom: none;
+}
+
+.itinerary-export .itin-row-icon {
+  font-size: 14px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.itinerary-export .itin-row-time {
+  font-weight: 700;
+  color: #00897B;
+  min-width: 45px;
+  flex-shrink: 0;
+}
+
+.itinerary-export .itin-row-activity {
+  flex: 1;
+  color: #424242;
+}
+
+.itinerary-export .doc-footer {
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #E0E0E0;
+}
+
+.itinerary-export .doc-footer p {
+  font-size: 10px;
+  color: #9E9E9E;
+  margin-bottom: 2px;
+}
+
+.itinerary-export .doc-footer .doc-brand {
+  font-size: 12px;
+  font-weight: 700;
+  color: #00897B;
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────
+   DOCUMENT NOTES
+   ───────────────────────────────────── */
+.doc-notes {
+  background: #FFF8E1;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #795548;
+}
+
+.doc-notes strong {
+  color: #F57F17;
+}
+
+/* ─────────────────────────────────────
+   DOCUMENT BANK INFO (INVOICE)
+   ───────────────────────────────────── */
+.doc-bank {
+  background: #F5F5F5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+
+.doc-bank-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #424242;
+  margin-bottom: 4px;
+}
+
+.doc-bank p {
+  font-size: 11px;
+  color: #616161;
+  padding: 1px 0;
+}

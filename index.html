@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#00897B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Fajar Bromo Travel</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- UPDATE BANNER -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="update-banner" class="update-banner hidden">
+    <span>🔄 Versi baru tersedia!</span>
+    <div>
+      <button onclick="AppUpdate.doUpdate()">UPDATE</button>
+      <button onclick="AppUpdate.dismiss()" class="btn-dismiss">Nanti</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- BACKUP BANNER -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="backup-banner" class="backup-banner hidden">
+    <span>💾 Data berubah. Backup sekarang?</span>
+    <button onclick="DataSync.quickBackup()">Simpan</button>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- HEADER -->
+  <!-- ═══════════════════════════════════ -->
+  <header id="app-header">
+    <div class="header-left">
+      <button id="btn-sidebar" onclick="UI.toggleSidebar()" aria-label="Menu">☰</button>
+      <h1 id="app-logo" onclick="License.handleLogoClick()">
+        <span id="app-name-header">Fajar Bromo Travel</span>
+      </h1>
+    </div>
+    <div class="header-right">
+      <span id="license-badge" class="license-badge hidden">30 hari</span>
+      <button id="btn-theme" onclick="UI.toggleTheme()" aria-label="Tema">🌙</button>
+      <button id="btn-notif" onclick="UI.toggleNotif()" aria-label="Notifikasi">🔔</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- SIDEBAR DRAWER -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="UI.closeSidebar()"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <h2 id="app-name-sidebar">Fajar Bromo Travel</h2>
+      <p id="app-version-sidebar">v1.0.0</p>
+    </div>
+    <nav class="sidebar-nav">
+      <button onclick="DataSync.exportData()">📤 Export Data</button>
+      <button onclick="DataSync.showImport()">📥 Import Data</button>
+      <hr>
+      <button onclick="UI.openGlobalSearch()">🔍 Pencarian Global</button>
+      <hr>
+      <button onclick="Kas.openReport('period')">📊 Laporan Per Periode</button>
+      <button onclick="Kas.openReport('package')">📊 Laporan Per Paket</button>
+      <button onclick="Kas.openReport('guest')">📊 Laporan Per Tamu</button>
+      <hr>
+      <button onclick="UI.openSettings()">⚙️ Pengaturan</button>
+      <button onclick="License.showStatus()">🔐 Lisensi</button>
+      <button onclick="UI.showAbout()">ℹ️ Tentang Aplikasi</button>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- LICENSE LOCKSCREEN -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="license-lockscreen" class="lockscreen hidden">
+    <div class="lockscreen-content">
+      <div class="lockscreen-logo">✈️</div>
+      <h2 id="app-name-lock" onclick="License.handleLogoClick()">Fajar Bromo Travel</h2>
+      <p class="lockscreen-msg">🔐 Lisensi Tidak Aktif</p>
+      <p>Hubungi admin untuk mendapatkan kode lisensi</p>
+      <button onclick="License.showInputForm()" class="btn-primary">🔑 Input Kode Lisensi</button>
+      <button onclick="DataSync.exportData()" class="btn-secondary">📤 Export Data Saya</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- LICENSE INPUT MODAL -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-license-input" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔑 Aktivasi Lisensi</h3>
+        <button onclick="UI.closeModal('modal-license-input')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Masukkan kode lisensi:</label>
+        <input type="text" id="license-code-input" placeholder="CM-XXXX-XXXX-XXXX" maxlength="19">
+        <p class="hint">Pastikan internet aktif untuk verifikasi waktu</p>
+        <p id="license-input-error" class="error-msg hidden"></p>
+      </div>
+      <div class="modal-footer">
+        <button onclick="License.submitLicense()" class="btn-primary">⚡ Aktivasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- ADMIN PANEL MODAL -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-admin-password" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>🔐 Admin</h3>
+        <button onclick="UI.closeModal('modal-admin-password')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Password:</label>
+        <input type="password" id="admin-password" placeholder="Masukkan password">
+        <p id="admin-password-error" class="error-msg hidden"></p>
+      </div>
+      <div class="modal-footer">
+        <button onclick="License.verifyAdmin()" class="btn-primary">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-admin-panel" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔐 Admin Panel</h3>
+        <button onclick="UI.closeModal('modal-admin-panel')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-info">
+          <p>Total Hari: <strong id="admin-total-days">-</strong></p>
+          <p>Hari Terpakai: <strong id="admin-used-days">-</strong></p>
+          <p>Sisa: <strong id="admin-remaining">-</strong></p>
+        </div>
+        <hr>
+        <h4>🔑 Generate Kode Lisensi Baru</h4>
+        <label>Durasi:</label>
+        <select id="admin-duration">
+          <option value="30">30 hari</option>
+          <option value="60">60 hari</option>
+          <option value="90">90 hari</option>
+          <option value="180">180 hari</option>
+          <option value="365">365 hari</option>
+        </select>
+        <button onclick="License.doGenerate()" class="btn-primary">⚡ Generate Kode</button>
+        <div id="admin-generated" class="hidden">
+          <div id="admin-generated-code" class="generated-code"></div>
+          <button onclick="License.copyCode()">📋 Salin</button>
+          <button onclick="License.copyWA()">💬 Format WA</button>
+        </div>
+        <hr>
+        <h4>📋 Riwayat Kode Dibuat</h4>
+        <div id="admin-code-history"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MAIN CONTENT -->
+  <!-- ═══════════════════════════════════ -->
+  <main id="app-content">
+
+    <!-- ════════════════════════════════ -->
+    <!-- TAB: HOME -->
+    <!-- ════════════════════════════════ -->
+    <section id="tab-home" class="tab-content active">
+      <div class="greeting">
+        <h2 id="home-greeting">Selamat pagi!</h2>
+        <p id="home-date"></p>
+      </div>
+
+      <div class="summary-cards">
+        <div class="card-summary">
+          <span class="card-icon">📋</span>
+          <div>
+            <p class="card-label">Total Booking</p>
+            <p class="card-value" id="home-total-booking">0</p>
+          </div>
+        </div>
+        <div class="card-summary card-green">
+          <span class="card-icon">✅</span>
+          <div>
+            <p class="card-label">Lunas</p>
+            <p class="card-value" id="home-lunas">0</p>
+          </div>
+        </div>
+        <div class="card-summary card-yellow">
+          <span class="card-icon">🟡</span>
+          <div>
+            <p class="card-label">Belum Lunas</p>
+            <p class="card-value" id="home-belum-lunas">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-finance">
+        <div class="finance-item">
+          <span>💰 Pemasukan</span>
+          <span id="home-income" class="money-in">Rp 0</span>
+        </div>
+        <div class="finance-item">
+          <span>💸 Pengeluaran</span>
+          <span id="home-expense" class="money-out">Rp 0</span>
+        </div>
+        <div class="finance-item finance-profit">
+          <span>📈 Estimasi Laba</span>
+          <span id="home-profit">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>⚠️ Perlu Perhatian</h3>
+        <div id="home-alerts">
+          <p class="empty-state">Tidak ada yang perlu diperhatikan 👍</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>📅 Trip Mendatang</h3>
+        <div id="home-upcoming">
+          <p class="empty-state">Belum ada trip mendatang</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- TAB: BOOKING -->
+    <!-- ════════════════════════════════ -->
+    <section id="tab-booking" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>📋 Booking</h2>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="booking-search" placeholder="🔍 Cari nama tamu, paket, tanggal..." oninput="Booking.search(this.value)">
+      </div>
+
+      <div class="filter-bar">
+        <select id="filter-status" onchange="Booking.applyFilter()">
+          <option value="all">Semua Status</option>
+          <option value="unpaid">Belum DP</option>
+          <option value="dp">DP</option>
+          <option value="paid">Lunas</option>
+          <option value="done">Selesai</option>
+        </select>
+        <select id="filter-month" onchange="Booking.applyFilter()">
+          <option value="all">Semua Bulan</option>
+        </select>
+        <select id="filter-country" onchange="Booking.applyFilter()">
+          <option value="all">Semua Negara</option>
+          <option value="ID">Indonesia</option>
+          <option value="MY">Malaysia</option>
+          <option value="SG">Singapore</option>
+          <option value="TH">Thailand</option>
+        </select>
+      </div>
+
+      <div id="booking-list">
+        <p class="empty-state">Belum ada booking. Klik ➕ untuk mulai.</p>
+      </div>
+
+      <button class="fab" onclick="Booking.openForm()">➕</button>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- TAB: OPERASIONAL -->
+    <!-- ════════════════════════════════ -->
+    <section id="tab-ops" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>⚙️ Operasional</h2>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="UI.switchSubTab('ops', 'hotel')">🏨 Hotel</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('ops', 'vehicle')">🚗 Kendaraan</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('ops', 'meal')">🍱 Makan</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('ops', 'pickup')">📍 Jemput</button>
+      </div>
+
+      <!-- SUB: HOTEL -->
+      <div id="ops-hotel" class="sub-content active">
+        <div class="filter-bar">
+          <select id="ops-hotel-filter" onchange="Operational.filterHotel()">
+            <option value="all">Semua</option>
+            <option value="pending">❌ Belum Booking</option>
+            <option value="booked">📝 Sudah Booking</option>
+            <option value="paid">✅ Sudah Bayar</option>
+          </select>
+        </div>
+        <div id="ops-hotel-list">
+          <p class="empty-state">Belum ada tugas hotel</p>
+        </div>
+      </div>
+
+      <!-- SUB: KENDARAAN -->
+      <div id="ops-vehicle" class="sub-content hidden">
+        <div class="filter-bar">
+          <select id="ops-vehicle-filter" onchange="Operational.filterVehicle()">
+            <option value="all">Semua</option>
+            <option value="pending">❌ Belum Diatur</option>
+            <option value="assigned">📝 Sudah Diatur</option>
+            <option value="paid">✅ Sudah Bayar</option>
+          </select>
+        </div>
+        <div id="ops-vehicle-list">
+          <p class="empty-state">Belum ada tugas kendaraan</p>
+        </div>
+      </div>
+
+      <!-- SUB: MAKAN -->
+      <div id="ops-meal" class="sub-content hidden">
+        <div class="filter-bar">
+          <select id="ops-meal-filter" onchange="Operational.filterMeal()">
+            <option value="all">Semua</option>
+            <option value="pending">❌ Belum Diatur</option>
+            <option value="done">✅ Sudah Diatur</option>
+          </select>
+        </div>
+        <div id="ops-meal-list">
+          <p class="empty-state">Belum ada tugas makan</p>
+        </div>
+      </div>
+
+      <!-- SUB: PENJEMPUTAN -->
+      <div id="ops-pickup" class="sub-content hidden">
+        <div class="filter-bar">
+          <select id="ops-pickup-filter" onchange="Operational.filterPickup()">
+            <option value="all">Semua</option>
+            <option value="today">Hari Ini</option>
+            <option value="week">Minggu Ini</option>
+            <option value="pending">❌ Belum Konfirmasi</option>
+            <option value="confirmed">✅ Dikonfirmasi</option>
+          </select>
+        </div>
+        <div id="ops-pickup-list">
+          <p class="empty-state">Belum ada jadwal penjemputan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- TAB: DOKUMEN -->
+    <!-- ════════════════════════════════ -->
+    <section id="tab-doc" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>🧾 Dokumen</h2>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="UI.switchSubTab('doc', 'invoice')">🧾 Invoice</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('doc', 'receipt')">🧾 Kwitansi</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('doc', 'itinerary')">📅 Itinerary</button>
+      </div>
+
+      <!-- SUB: INVOICE -->
+      <div id="doc-invoice" class="sub-content active">
+        <div class="search-bar">
+          <input type="text" id="invoice-search" placeholder="🔍 Cari invoice..." oninput="DocModule.searchInvoice(this.value)">
+        </div>
+        <div id="doc-invoice-list">
+          <p class="empty-state">Belum ada invoice</p>
+        </div>
+      </div>
+
+      <!-- SUB: KWITANSI -->
+      <div id="doc-receipt" class="sub-content hidden">
+        <div class="search-bar">
+          <input type="text" id="receipt-search" placeholder="🔍 Cari kwitansi..." oninput="DocModule.searchReceipt(this.value)">
+        </div>
+        <div id="doc-receipt-list">
+          <p class="empty-state">Belum ada kwitansi</p>
+        </div>
+      </div>
+
+      <!-- SUB: ITINERARY -->
+      <div id="doc-itinerary" class="sub-content hidden">
+        <div class="search-bar">
+          <input type="text" id="itinerary-search" placeholder="🔍 Cari itinerary..." oninput="DocModule.searchItinerary(this.value)">
+        </div>
+        <div id="doc-itinerary-list">
+          <p class="empty-state">Belum ada itinerary</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- TAB: KAS -->
+    <!-- ════════════════════════════════ -->
+    <section id="tab-kas" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>💰 Kas</h2>
+      </div>
+
+      <div class="filter-bar">
+        <select id="kas-period" onchange="Kas.filterPeriod()">
+          <option value="month">Bulan Ini</option>
+          <option value="week">Minggu Ini</option>
+          <option value="all">Semua</option>
+        </select>
+      </div>
+
+      <div class="summary-finance">
+        <div class="finance-item">
+          <span>💰 Total Pemasukan</span>
+          <span id="kas-income" class="money-in">Rp 0</span>
+        </div>
+        <div class="finance-item">
+          <span>💸 Total Pengeluaran</span>
+          <span id="kas-expense" class="money-out">Rp 0</span>
+        </div>
+        <div class="finance-item finance-profit">
+          <span>📈 Laba Bersih</span>
+          <span id="kas-profit">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>📊 Rekap Per Booking</h3>
+        <div id="kas-per-booking">
+          <p class="empty-state">Belum ada data</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>📋 Riwayat Transaksi</h3>
+        <div id="kas-transactions">
+          <p class="empty-state">Belum ada transaksi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════ -->
+    <!-- TAB: MASTER -->
+    <!-- ════════════════════════════════ -->
+    <section id="tab-master" class="tab-content hidden">
+      <div class="tab-header">
+        <h2>🗂️ Master Data</h2>
+      </div>
+
+      <div class="sub-tabs sub-tabs-scroll">
+        <button class="sub-tab active" onclick="UI.switchSubTab('master', 'package')">✈️ Paket</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'hotel')">🏨 Hotel</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'vehicle')">🚗 Kendaraan</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'driver')">👤 Driver</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'resto')">🍱 Resto</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'location')">📍 Lokasi</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'currency')">💱 Kurs</button>
+        <button class="sub-tab" onclick="UI.switchSubTab('master', 'payment')">💳 Bayar</button>
+      </div>
+
+      <!-- SUB: PAKET TOUR -->
+      <div id="master-package" class="sub-content active">
+        <div id="master-package-list">
+          <p class="empty-state">Belum ada paket tour</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('package')">➕</button>
+      </div>
+
+      <!-- SUB: HOTEL -->
+      <div id="master-hotel" class="sub-content hidden">
+        <div id="master-hotel-list">
+          <p class="empty-state">Belum ada data hotel</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('hotel')">➕</button>
+      </div>
+
+      <!-- SUB: KENDARAAN -->
+      <div id="master-vehicle" class="sub-content hidden">
+        <div id="master-vehicle-list">
+          <p class="empty-state">Belum ada data kendaraan</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('vehicle')">➕</button>
+      </div>
+
+      <!-- SUB: DRIVER -->
+      <div id="master-driver" class="sub-content hidden">
+        <div id="master-driver-list">
+          <p class="empty-state">Belum ada data driver</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('driver')">➕</button>
+      </div>
+
+      <!-- SUB: RESTO -->
+      <div id="master-resto" class="sub-content hidden">
+        <div id="master-resto-list">
+          <p class="empty-state">Belum ada data resto</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('resto')">➕</button>
+      </div>
+
+      <!-- SUB: LOKASI JEMPUT -->
+      <div id="master-location" class="sub-content hidden">
+        <div id="master-location-list">
+          <p class="empty-state">Belum ada data lokasi</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('location')">➕</button>
+      </div>
+
+      <!-- SUB: KURS MATA UANG -->
+      <div id="master-currency" class="sub-content hidden">
+        <div id="master-currency-list">
+          <p class="empty-state">Belum ada data kurs</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('currency')">➕</button>
+      </div>
+
+      <!-- SUB: METODE BAYAR -->
+      <div id="master-payment" class="sub-content hidden">
+        <div id="master-payment-list">
+          <p class="empty-state">Belum ada metode pembayaran</p>
+        </div>
+        <button class="fab" onclick="Master.openForm('payment')">➕</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: FORM BOOKING -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-booking" class="modal hidden">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="booking-form-title">➕ Booking Baru</h3>
+        <button onclick="UI.closeModal('modal-booking')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="booking-id">
+
+        <!-- BLOK 1: IDENTITAS TAMU -->
+        <div class="form-section">
+          <h4>👤 Identitas Tamu</h4>
+          <div class="form-group">
+            <label>Nama Tamu / Group <span class="required">*</span></label>
+            <input type="text" id="book-guest-name" placeholder="Nama tamu atau group">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Negara <span class="required">*</span></label>
+              <select id="book-country">
+                <option value="">Pilih negara</option>
+                <option value="ID">🇮🇩 Indonesia</option>
+                <option value="MY">🇲🇾 Malaysia</option>
+                <option value="SG">🇸🇬 Singapore</option>
+                <option value="TH">🇹🇭 Thailand</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Jumlah Peserta <span class="required">*</span></label>
+              <input type="number" id="book-pax" min="1" value="1" onchange="Booking.calcTotal()">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>No. WhatsApp <span class="required">*</span></label>
+            <input type="tel" id="book-wa" placeholder="+628xxx atau +60xxx">
+          </div>
+          <div class="form-group">
+            <label>Tamu Lama?</label>
+            <select id="book-repeat" onchange="Booking.fillRepeat()">
+              <option value="">Tamu Baru</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Catatan Tamu</label>
+            <textarea id="book-guest-note" rows="2" placeholder="Catatan tentang tamu (opsional)"></textarea>
+          </div>
+        </div>
+
+        <!-- BLOK 2: PAKET TOUR -->
+        <div class="form-section">
+          <h4>✈️ Paket Tour</h4>
+          <div class="form-group">
+            <label>Pilih Paket <span class="required">*</span></label>
+            <select id="book-package" onchange="Booking.fillPackage()">
+              <option value="">Pilih paket tour</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Durasi</label>
+              <input type="text" id="book-duration" readonly placeholder="Otomatis">
+            </div>
+            <div class="form-group">
+              <label>Jenis Trip</label>
+              <select id="book-trip-type">
+                <option value="private">Private Trip</option>
+                <option value="open">Open Trip</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Destinasi</label>
+            <input type="text" id="book-destinations" readonly placeholder="Otomatis dari paket">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tanggal Mulai <span class="required">*</span></label>
+              <input type="date" id="book-start-date" onchange="Booking.calcEndDate()">
+            </div>
+            <div class="form-group">
+              <label>Tanggal Selesai</label>
+              <input type="date" id="book-end-date" readonly>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOK 3: HARGA & PEMBAYARAN -->
+        <div class="form-section">
+          <h4>💰 Harga & Pembayaran</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mata Uang</label>
+              <select id="book-currency" onchange="Booking.updateCurrency()">
+                <option value="IDR">IDR (Rupiah)</option>
+                <option value="MYR">MYR (Ringgit)</option>
+                <option value="SGD">SGD (Dollar)</option>
+                <option value="THB">THB (Baht)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kurs ke IDR</label>
+              <input type="number" id="book-rate" value="1" onchange="Booking.calcTotal()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Harga / Orang <span class="required">*</span></label>
+              <input type="number" id="book-price-pax" min="0" onchange="Booking.calcTotal()">
+            </div>
+            <div class="form-group">
+              <label>Total</label>
+              <input type="text" id="book-total" readonly placeholder="Otomatis">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Konversi ke IDR</label>
+            <input type="text" id="book-total-idr" readonly placeholder="Otomatis">
+          </div>
+          <hr>
+          <div class="form-row">
+            <div class="form-group">
+              <label>DP</label>
+              <input type="number" id="book-dp" min="0" value="0" onchange="Booking.calcRemaining()">
+            </div>
+            <div class="form-group">
+              <label>Tgl DP</label>
+              <input type="date" id="book-dp-date">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Via Bayar</label>
+              <select id="book-dp-method">
+                <option value="">Pilih metode</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Sisa Tagihan</label>
+              <input type="text" id="book-remaining" readonly placeholder="Otomatis">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Batas Lunas</label>
+            <input type="date" id="book-due-date">
+          </div>
+        </div>
+
+        <!-- BLOK 4: PENJEMPUTAN -->
+        <div class="form-section">
+          <h4>📍 Penjemputan</h4>
+          <div class="form-group">
+            <label>Lokasi Jemput</label>
+            <select id="book-pickup-loc">
+              <option value="">Pilih lokasi</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tanggal Jemput</label>
+              <input type="date" id="book-pickup-date">
+            </div>
+            <div class="form-group">
+              <label>Jam Jemput</label>
+              <input type="time" id="book-pickup-time">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>No. Penerbangan / Kereta</label>
+            <input type="text" id="book-flight" placeholder="Opsional (contoh: AK 321)">
+          </div>
+          <div class="form-group">
+            <label>Catatan Penjemputan</label>
+            <textarea id="book-pickup-note" rows="2" placeholder="Catatan penjemputan (opsional)"></textarea>
+          </div>
+        </div>
+
+        <!-- BLOK 5: KEBUTUHAN OPERASIONAL -->
+        <div class="form-section">
+          <h4>☑️ Kebutuhan Operasional</h4>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="book-need-hotel" checked> 🏨 Hotel / Penginapan</label>
+            <label><input type="checkbox" id="book-need-vehicle" checked> 🚗 Kendaraan</label>
+            <label><input type="checkbox" id="book-need-meal" checked> 🍱 Konsumsi / Makan</label>
+            <label><input type="checkbox" id="book-need-guide"> 👤 Guide Lokal</label>
+            <label><input type="checkbox" id="book-need-doc"> 📸 Dokumentasi</label>
+            <label><input type="checkbox" id="book-need-ticket"> 🎫 Tiket Masuk</label>
+          </div>
+        </div>
+
+        <!-- BLOK 6: CATATAN INTERNAL -->
+        <div class="form-section">
+          <h4>📝 Catatan Internal</h4>
+          <p class="hint">Tidak tampil di invoice</p>
+          <div class="form-group">
+            <textarea id="book-internal-note" rows="3" placeholder="Catatan khusus admin (opsional)"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-booking')" class="btn-secondary">Batal</button>
+        <button onclick="Booking.save()" class="btn-primary">💾 Simpan Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: FORM MASTER (GENERIC) -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-master" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="master-form-title">➕ Tambah Data</h3>
+        <button onclick="UI.closeModal('modal-master')">✕</button>
+      </div>
+      <div class="modal-body" id="master-form-body">
+        <!-- Diisi dinamis oleh master.js -->
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-master')" class="btn-secondary">Batal</button>
+        <button onclick="Master.save()" class="btn-primary">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: FORM OPERASIONAL (GENERIC) -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-ops" class="modal hidden">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="ops-form-title">⚙️ Operasional</h3>
+        <button onclick="UI.closeModal('modal-ops')">✕</button>
+      </div>
+      <div class="modal-body" id="ops-form-body">
+        <!-- Diisi dinamis oleh operational.js -->
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-ops')" class="btn-secondary">Batal</button>
+        <button onclick="Operational.save()" class="btn-primary">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: TAMBAH PEMBAYARAN -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-payment" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>💰 Tambah Pembayaran</h3>
+        <button onclick="UI.closeModal('modal-payment')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="pay-booking-id">
+        <div class="form-group">
+          <label>Jenis Pembayaran</label>
+          <select id="pay-type">
+            <option value="dp">DP</option>
+            <option value="installment">Cicilan</option>
+            <option value="final">Pelunasan</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jumlah <span class="required">*</span></label>
+            <input type="number" id="pay-amount" min="0">
+          </div>
+          <div class="form-group">
+            <label>Mata Uang</label>
+            <input type="text" id="pay-currency" readonly>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Konversi ke IDR</label>
+          <input type="text" id="pay-amount-idr" readonly>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Bayar <span class="required">*</span></label>
+            <input type="date" id="pay-date">
+          </div>
+          <div class="form-group">
+            <label>Via</label>
+            <select id="pay-method">
+              <option value="">Pilih metode</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Catatan</label>
+          <input type="text" id="pay-note" placeholder="Opsional">
+        </div>
+        <div class="form-group">
+          <label>Sisa setelah ini:</label>
+          <input type="text" id="pay-remaining-after" readonly>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-payment')" class="btn-secondary">Batal</button>
+        <button onclick="Booking.savePayment()" class="btn-primary">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: PREVIEW DOKUMEN -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-doc-preview" class="modal hidden">
+    <div class="modal-content modal-large">
+      <div class="modal-header">
+        <h3 id="doc-preview-title">📄 Preview</h3>
+        <button onclick="UI.closeModal('modal-doc-preview')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="doc-preview-content">
+          <!-- Diisi dinamis oleh document.js -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="DocModule.exportImage()" class="btn-primary">📸 Simpan Foto</button>
+        <button onclick="DocModule.sendWA()" class="btn-secondary">💬 Kirim WA</button>
+        <button onclick="DocModule.editDoc()" class="btn-secondary">✏️ Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: PENGATURAN -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-settings" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>⚙️ Pengaturan</h3>
+        <button onclick="UI.closeModal('modal-settings')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nama Aplikasi</label>
+          <input type="text" id="set-app-name" value="Fajar Bromo Travel">
+          <p class="hint">Akan tampil di header, invoice, dan dokumen</p>
+        </div>
+        <div class="form-group">
+          <label>Kontak Travel (tampil di invoice)</label>
+          <input type="text" id="set-contact" placeholder="No. WA travel">
+        </div>
+        <div class="form-group">
+          <label>Alamat Travel</label>
+          <textarea id="set-address" rows="2" placeholder="Alamat untuk di invoice"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Tema</label>
+          <select id="set-theme" onchange="UI.applyTheme(this.value)">
+            <option value="light">☀️ Terang</option>
+            <option value="dark">🌙 Gelap</option>
+            <option value="auto">🔄 Ikuti Sistem</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-settings')" class="btn-secondary">Batal</button>
+        <button onclick="Core.saveSettings()" class="btn-primary">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: TENTANG APLIKASI -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-about" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>ℹ️ Tentang</h3>
+        <button onclick="UI.closeModal('modal-about')">✕</button>
+      </div>
+      <div class="modal-body about-body">
+        <div class="about-logo">✈️</div>
+        <h2 id="about-app-name">Fajar Bromo Travel</h2>
+        <p id="about-version">Versi 1.0.0</p>
+        <hr>
+        <p>Aplikasi manajemen travel agen</p>
+        <p>Pencatatan booking, operasional, dan keuangan</p>
+        <hr>
+        <p class="about-credit">Dibuat oleh <strong>CuedNub</strong></p>
+        <p class="about-credit">Kontak: ed.cued411@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: GLOBAL SEARCH -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-search" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔍 Pencarian Global</h3>
+        <button onclick="UI.closeModal('modal-search')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-bar">
+          <input type="text" id="global-search-input" placeholder="Cari nama tamu, paket, hotel, invoice..." oninput="UI.globalSearch(this.value)" autofocus>
+        </div>
+        <div id="global-search-results">
+          <p class="empty-state">Ketik untuk mulai mencari...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: IMPORT DATA -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-import" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>📥 Import Data</h3>
+        <button onclick="UI.closeModal('modal-import')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Pilih file JSON:</label>
+          <input type="file" id="import-file" accept=".json">
+        </div>
+        <div class="form-group">
+          <label>Mode Import:</label>
+          <select id="import-mode">
+            <option value="merge">🔄 Gabungkan dengan data yang ada</option>
+            <option value="replace">⚠️ Ganti semua data</option>
+          </select>
+          <p class="hint">⚠️ Mode "Ganti semua" akan menghapus data lama</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-import')" class="btn-secondary">Batal</button>
+        <button onclick="DataSync.doImport()" class="btn-primary">📥 Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- MODAL: KONFIRMASI HAPUS -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="modal-confirm" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>⚠️ Konfirmasi</h3>
+        <button onclick="UI.closeModal('modal-confirm')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Apakah kamu yakin?</p>
+        <p id="confirm-detail" class="hint"></p>
+      </div>
+      <div class="modal-footer">
+        <button onclick="UI.closeModal('modal-confirm')" class="btn-secondary">Batal</button>
+        <button id="confirm-btn" onclick="" class="btn-danger">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- TOAST NOTIFICATION -->
+  <!-- ═══════════════════════════════════ -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- NAVIGASI BAWAH -->
+  <!-- ═══════════════════════════════════ -->
+  <nav id="bottom-nav">
+    <button class="nav-item active" onclick="UI.switchTab('home')" data-tab="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" onclick="UI.switchTab('booking')" data-tab="booking">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Booking</span>
+    </button>
+    <button class="nav-item" onclick="UI.switchTab('ops')" data-tab="ops">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-label">Ops</span>
+    </button>
+    <button class="nav-item" onclick="UI.switchTab('doc')" data-tab="doc">
+      <span class="nav-icon">🧾</span>
+      <span class="nav-label">Dok</span>
+    </button>
+    <button class="nav-item" onclick="UI.switchTab('kas')" data-tab="kas">
+      <span class="nav-icon">💰</span>
+      <span class="nav-label">Kas</span>
+    </button>
+    <button class="nav-item" onclick="UI.switchTab('master')" data-tab="master">
+      <span class="nav-icon">🗂️</span>
+      <span class="nav-label">Master</span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════ -->
+  <!-- SCRIPT LOADING -->
+  <!-- ═══════════════════════════════════ -->
+  <script src="js/license.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/master.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/operational.js"></script>
+  <script src="js/document.js"></script>
+  <script src="js/kas.js"></script>
+  <script src="js/data_sync.js"></script>
+  <script src="js/app_update.js"></script>
+
+</body>
+</html>
